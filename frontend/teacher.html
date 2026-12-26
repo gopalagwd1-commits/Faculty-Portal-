@@ -28,6 +28,7 @@
         <label>Scheme or year<input name="scheme" maxlength="20" placeholder="2022"></label>
         <label>Short description<textarea name="description" rows="2" maxlength="600"></textarea></label>
         <label>Syllabus (modules, one per line)<textarea name="syllabus" rows="4" maxlength="5000"></textarea></label>
+        <label class="check" id="cNotify"><input type="checkbox" name="notifyBox" checked> Send SMS to students of this semester</label>
         <button class="btn" id="cSave" type="submit">Add course</button> <button class="btn ghost" id="cCancel" type="button" hidden>Cancel</button></form>
       <div class="scroll card"><table><thead><tr><th>Code</th><th>Title</th><th>Sem</th><th>Credits</th><th>Items</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div>
     </section>
@@ -43,10 +44,27 @@
         <label>File (PDF, Word, PowerPoint, Excel, ZIP, source code, images, up to <span id="maxMb">100</span> MB)<input name="file" type="file"></label>
         <p class="note" id="keepNote" hidden></p>
         <label>or a link<input name="link" type="url" placeholder="https://"></label>
+        <label class="check" id="mNotify"><input type="checkbox" name="notifyBox" checked> Send SMS to students of this course's semester</label>
         <progress max="100" value="0" hidden></progress>
         <button class="btn" id="mSave" type="submit">Upload</button> <button class="btn ghost" id="mCancel" type="button" hidden>Cancel</button></form>
       <div class="toolbar"><select id="fType" aria-label="Filter by category"><option value="">All categories</option><option value="notes">Notes</option><option value="textbooks">Text Books</option><option value="papers">Question Papers</option><option value="projects">Projects</option><option value="programs">Programs</option><option value="ppts">PPTs</option></select><select id="fCourse" aria-label="Filter by course"></select></div>
       <div class="scroll card"><table><thead><tr><th>Course</th><th>Category</th><th>Title</th><th>Content</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
+    </section>
+
+    <section><h2>SMS alerts</h2><p class="note" id="smsMode"></p>
+      <div class="row2">
+        <form id="aForm" class="card"><h3>Send an announcement</h3>
+          <label>Message<textarea name="message" rows="3" maxlength="300" required></textarea></label>
+          <label>Send to<select name="semester"><option value="">All students</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select></label>
+          <button class="btn" type="submit">Send SMS</button></form>
+        <form id="sForm" class="card"><h3>Add a student</h3>
+          <label>Name<input name="name" required maxlength="60"></label>
+          <label>Mobile number<input name="phone" type="tel" required placeholder="9876543210"></label>
+          <label>Semester<select name="semester"><option value="">All semesters</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select></label>
+          <button class="btn" type="submit">Add student</button></form>
+      </div>
+      <div class="scroll card"><table><thead><tr><th>Name</th><th>Mobile</th><th>Sem</th><th>Joined</th><th></th></tr></thead><tbody id="stBody"></tbody></table></div>
+      <div class="card"><h3>Recent SMS</h3><ul class="rows" id="logs"></ul></div>
     </section>
   </div>
 </main>

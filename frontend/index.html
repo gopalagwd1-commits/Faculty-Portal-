@@ -16,7 +16,7 @@
     <a href="#/" data-r="home">Home</a><a href="#/courses" data-r="courses">Courses</a>
     <a href="#/notes" data-r="notes">Notes</a><a href="#/textbooks" data-r="textbooks">Text Books</a><a href="#/papers" data-r="papers">Question Papers</a>
     <a href="#/projects" data-r="projects">Projects</a><a href="#/programs" data-r="programs">Programs</a><a href="#/ppts" data-r="ppts">PPTs</a>
-    <a href="teacher.html" class="login">Faculty login</a>
+    <a href="#" id="menuSms">SMS alerts</a><a href="teacher.html" class="login">Faculty login</a>
   </nav>
 </header>
 <section id="hero" class="hero">
@@ -25,11 +25,18 @@
     <p class="eyebrow" id="college">Department of Computer Science and Engineering</p>
     <h1>Learn computer science with notes, code and past papers.</h1>
     <p id="heroP"></p>
-    <a class="btn" href="#/courses">Explore courses</a> <a class="btn ghost light" href="#/programs">Browse programs</a>
+    <a class="btn" href="#/courses">Explore courses</a> <a class="btn ghost light" href="#/programs">Browse programs</a> <a class="btn ghost light" href="#" id="heroSms">Get SMS alerts</a>
     <div class="stats" id="stats"></div>
   </div>
 </section>
 <main id="app" class="wrap"><p class="note">Loading…</p></main>
+<section id="joinbox" class="wrap"><form id="join" class="card narrow">
+  <h2>Get SMS alerts</h2><p>Receive a text when new notes, papers, programs or courses are published.</p>
+  <label>Your name<input id="jn" required maxlength="60" autocomplete="name"></label>
+  <label>Mobile number<input id="jp" type="tel" required placeholder="9876543210 or +919876543210" autocomplete="tel"></label>
+  <label>Your semester<select id="js"><option value="">All semesters</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select></label>
+  <label class="check"><input type="checkbox" required> I agree to receive course SMS alerts on this number.</label>
+  <button class="btn" type="submit">Join alerts</button><p class="note" id="joinMsg" role="status"></p></form></section>
 <footer id="foot"></footer>
 <script src="js/config.js"></script><script src="js/common.js"></script><script src="js/canvas.js"></script><script src="js/app.js"></script>
 </body>

@@ -78,3 +78,11 @@ Promise.all([api('/api/info'), api('/api/stats'), api('/api/courses')]).then(([i
   document.querySelectorAll('#stats b').forEach((el, k) => countUp(el, [s.courses, s.total, s.byType.programs || 0][k]));
   route();
 }).catch(() => { app.innerHTML = '<p class="note err">Could not reach the server. Please try again in a minute.</p>'; });
+
+['#heroSms', '#menuSms'].forEach(s => $(s).addEventListener('click', e => { e.preventDefault(); $('#menu').classList.remove('open'); $('#joinbox').scrollIntoView({ behavior: 'smooth' }); }));
+$('#join').addEventListener('submit', async e => {
+  e.preventDefault(); const b = e.submitter, msg = $('#joinMsg'); b.disabled = true; msg.className = 'note'; msg.textContent = 'Saving…';
+  try { await api('/api/students', { method: 'POST', json: { name: $('#jn').value, phone: $('#jp').value, semester: $('#js').value } }); msg.className = 'note ok'; msg.textContent = 'You are in. You will get an SMS when new material is published.'; e.target.reset(); }
+  catch (err) { msg.className = 'note err'; msg.textContent = err.message; }
+  b.disabled = false;
+});
