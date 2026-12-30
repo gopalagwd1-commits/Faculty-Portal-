@@ -1,2 +1,2 @@
 // Point this at your deployed backend (no trailing slash).
-window.CONFIG = { API: 'http://localhost:5000' };
+window.CONFIG = { API: 'https://cse-faculty-portal.onrender.com' };
